@@ -211,7 +211,9 @@ var PPDF = {
             yt("dJNHlf7VMvY", "Document Assembly with Power PDF")
           ]},
           { label: "Portfolio\nCreation", level: "advanced", docs: "help" },
-          { label: "Bookmarks\n& TOC", level: "basic", docs: "help" }
+          { label: "Bookmarks\n& TOC", level: "basic", docs: "help", videos: [
+            yt("Jw5T_D2VSXc", "Bookmarks in Power PDF")
+          ]}
         ]}
       ]
     },
