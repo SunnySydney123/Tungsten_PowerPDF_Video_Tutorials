@@ -1,0 +1,7 @@
+# Source design files and Office temp files (not part of the website)
+*.pptx
+~$*
+*.tmp
+Thumbs.db
+.DS_Store
+.vercel
