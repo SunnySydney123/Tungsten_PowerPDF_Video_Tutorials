@@ -168,7 +168,9 @@ var PPDF = {
           { label: "Page Mgmt\n(Add/Delete/Rotate)", level: "basic", docs: "help", videos: [
             yt("ezTmhR-M22w", "How to Rearrange Pages in a PDF Document")
           ]},
-          { label: "Headers\n& Footers", level: "basic", docs: "help" },
+          { label: "Headers\n& Footers", level: "basic", docs: "help", videos: [
+            yt("5gtqAU4XWQE", "Headers and Footers")
+          ]},
           { label: "Watermarks\n& Stamps", level: "basic", docs: "help", videos: [
             yt("6jcxcH-EtRg", "Easily Add Watermarks to a PDF"),
             yt("tIU7zquCAaU", "How to Add Watermarks to a PDF Document")
