@@ -92,12 +92,12 @@ var PPDF = {
             yt("k1u3VCkm8mg", "Create a PDF from MS Office Apps"),
             yt("NIC4tcAhKNI", "How to Create a PDF from Microsoft Office")
           ]},
-          { label: "From Scanner\n& Camera", level: "basic", docs: "help" },
+          { label: "From Scanner\n& Camera", level: "basic", docs: DS + "/help/PowerPDF_help/PowerPDF_help/t_createpdffilesfromascanner.html" },
           { label: "From Web\nPages", level: "basic", docs: "help", videos: [
             yt("wVUXZ7RzQMo", "Create a PDF from a Web URL"),
             yt("ozlrv6lzYV4", "How to Create a PDF from a Web Page or a Complete Website")
           ]},
-          { label: "Blank PDF\nCreation", level: "basic", docs: "help" },
+          { label: "Blank PDF\nCreation", level: "basic", docs: DS + "/help/PowerPDF_help/PowerPDF_help/t_createpdffilesfromthefilemenu.html#task_v1h_44t_wjb_blank_pdf" },
           { label: "PDF/A\nArchival", level: "advanced", docs: "help" }
         ]},
         { title: "Convert", tiles: [
@@ -225,7 +225,7 @@ var PPDF = {
             yt("XSNRhyNIjjs", "Setting a Password on a PDF"),
             yt("-9Yy6pR0PCA", "How to Password Protect PDF Documents")
           ]},
-          { label: "AES 256-bit\nEncryption", level: "basic", docs: "help" },
+          { label: "AES 256-bit\nEncryption", level: "basic", docs: DS + "/help/PowerPDF_help/PowerPDF_help/c_passwordsecuritysialobox.html" },
           { label: "Certificate\nSecurity", level: "basic", docs: "help", videos: [
             yt("q_iHdXSON-c", "How to Export a Certificate for Your PDFs"),
             yt("2Hcyz4bQgi8", "How to Import a Certificate to Trusted Identities")
