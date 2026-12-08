@@ -134,19 +134,6 @@ var PPDF = {
           ]},
           { label: "Form Data\nExport", level: "advanced", docs: "search", videos: [
             yt("UO7RrbXVfpk", "Form Data Extraction using Power PDF")
-          ]},
-          { label: "Digital\nSignatures", level: "basic", docs: "search", videos: [
-            yt("KXGUHGyyelc", "How to Create a Digital Identity or Certificate"),
-            yt("Ad5HxRTlmyY", "How to Validate a Digital Signature"),
-            yt("FIZoYF8DmjQ", "Create & Apply a Personal Signature Stamp (Mac)")
-          ]},
-          { label: "SignDoc\nIntegration", level: "advanced", docs: "search", videos: [
-            yt("1snUBNuCB6E", "Send for signature using Tungsten SignDoc from Power PDF"),
-            yt("7QqESmwpWLE", "Using SignDOC with Power PDF"),
-            dc("an-introduction-to-tungsten-signdoc-long", "An Introduction to Tungsten SignDOC (Demo Center)")
-          ]},
-          { label: "DocuSign\nIntegration", level: "advanced", docs: "search", videos: [
-            yt("Woq-zwvE50M", "Send a PDF for Signature Using a Cloud Service and Power PDF")
           ]}
         ]}
       ]
@@ -204,7 +191,9 @@ var PPDF = {
           ]}
         ]},
         { title: "Compare & Assemble", tiles: [
-          { label: "Document\nComparison", level: "advanced", docs: "search" },
+          { label: "Document\nComparison", level: "advanced", docs: "search", videos: [
+            yt("yV4qVfHPs-s", "Document Comparison in Power PDF", 502)
+          ]},
           { label: "Merge & Split\nPDFs", level: "basic", docs: "search", videos: [
             yt("1QhXCRpqYb8", "How to Combine Pages from Multiple PDFs")
           ]},
@@ -305,6 +294,33 @@ var PPDF = {
           ]},
           { label: "NetDocuments\nConnector", level: "advanced", docs: "search", videos: [
             yt("NnIa20BkPtQ", "NetDocuments connector demo")
+          ]}
+        ]}
+      ]
+    },
+
+    /* ---------------- DIGITAL SIGNATURES ---------------- */
+    {
+      title: "Digital Signatures", color: "#0f766e",
+      groups: [
+        { title: "Digital Signature", tiles: [
+          { label: "Digital\nSignatures", level: "basic", docs: "search", videos: [
+            yt("KXGUHGyyelc", "How to Create a Digital Identity or Certificate"),
+            yt("FIZoYF8DmjQ", "Create & Apply a Personal Signature Stamp (Mac)")
+          ]},
+          { label: "SignDoc\nIntegration", level: "basic", docs: "search", videos: [
+            yt("1snUBNuCB6E", "Send for signature using Tungsten SignDoc from Power PDF"),
+            yt("7QqESmwpWLE", "Using SignDOC with Power PDF"),
+            dc("an-introduction-to-tungsten-signdoc-long", "An Introduction to Tungsten SignDOC (Demo Center)")
+          ]},
+          { label: "DocuSign\nIntegration", level: "basic", docs: "search", videos: [
+            yt("Woq-zwvE50M", "Send a PDF for Signature Using a Cloud Service and Power PDF")
+          ]},
+          { label: "emSigner\nIntegration", level: "basic", docs: "search", videos: [
+            yt("W0GJ3-fgMzE", "Power PDF emSigner Integration")
+          ]},
+          { label: "Validate\nSignature", level: "advanced", docs: "search", search: "validate signature", videos: [
+            yt("Ad5HxRTlmyY", "How to Validate a Digital Signature")
           ]}
         ]}
       ]
