@@ -3,6 +3,9 @@
   ------------------------------------------------
   This is the only file you need to edit to add or change videos.
 
+  A section can set `under: "<other section title>"` to sit below that
+  section in the same column instead of taking its own grid slot.
+
   Each tile has:
     label   : text on the tile (use \n for a line break)
     level   : "basic" | "advanced" | "implementation"
@@ -42,7 +45,7 @@ var DOCS = {
   sharepoint: DS + "/print/TungstenPDFSharePointExtensionsInstallationGuide_EN.pdf",
   infosec:  DS + "/print/TungstenPowerPDFCloudInfoSecPrimer_EN.pdf",
   cls:      "https://docshield.tungstenautomation.com/PowerPDF/en_US/CloudLicenseService/help/PowerPDF_cloudlicensing/index.html",
-  editions: "https://www.tungstenautomation.com/products/pdf-esignature",
+  editions: "https://www.tungstenautomation.com/products/power-pdf",
   advanced: "https://www.tungstenautomation.com/products/power-pdf/advanced",
   release:  "https://www.tungstenautomation.com/products/power-pdf/release-highlights"
 };
@@ -301,7 +304,7 @@ var PPDF = {
 
     /* ---------------- DIGITAL SIGNATURES ---------------- */
     {
-      title: "Digital Signatures", color: "#0f766e",
+      title: "Digital Signatures", color: "#a3402a", under: "Security & Compliance",
       groups: [
         { title: "Digital Signature", tiles: [
           { label: "Digital\nSignatures", level: "basic", docs: "search", videos: [
@@ -394,7 +397,9 @@ var PPDF = {
           { label: "Log Collection\nfor Support", level: "implementation", docs: "search", videos: [
             dc("powerpdf-log-collection", "Power PDF log collection for Support (Demo Center)")
           ]},
-          { label: "Security &\nInfoSec Primer", level: "implementation", docs: "infosec" }
+          { label: "Security &\nInfoSec Primer", level: "implementation", docs: "infosec" },
+          { label: "Contact\nSupport", level: "implementation", docs: "https://knowledge.tungstenautomation.com/bundle/z-kb-articles-salesforce2/page/21646.html" },
+          { label: "ISO + SOC\nCertification", level: "implementation", docs: "https://trust.tungstenautomation.com/" }
         ]}
       ]
     }
