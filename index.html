@@ -242,7 +242,11 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
-  var docUrl = function (d) { return !d ? D.docsPortal : (/^https?:/.test(d) ? d : (DOCMAP[d] || D.docsPortal)); };
+  var docUrl = function (t) {
+    var d = t.docs;
+    if (d === "search" && DOCMAP.search) return DOCMAP.search + encodeURIComponent(t.search || plain(t.label));
+    return !d ? D.docsPortal : (/^https?:/.test(d) ? d : (DOCMAP[d] || D.docsPortal));
+  };
   var ytWatch = function (v) { return "https://www.youtube.com/watch?v=" + v.id + (v.start ? "&t=" + v.start + "s" : ""); };
   var ytEmbed = function (v) { return "https://www.youtube-nocookie.com/embed/" + v.id + "?autoplay=1&rel=0&modestbranding=1" + (v.start ? "&start=" + v.start : ""); };
   var plain = function (s) { return s.replace(/\n/g, " "); };
@@ -381,7 +385,7 @@
   function openTile(x) {
     var t = x.t, vids = t.videos || [];
     var playable = vids.filter(function (v) { return v.type === "yt"; });
-    if (!vids.length) { window.open(docUrl(t.docs), "_blank", "noopener"); return; }
+    if (!vids.length) { window.open(docUrl(t), "_blank", "noopener"); return; }
     if (S.open === "tab" || !playable.length) { window.open(extUrl(playable[0] || vids[0]), "_blank", "noopener"); return; }
     showModal(x);
   }
@@ -390,7 +394,7 @@
     lastFocus = document.activeElement;
     modal.querySelector(".mbox").style.setProperty("--c", x.sec.color);
     document.getElementById("mtitle").innerHTML = '<span class="crumb">' + esc(tl(x.sec.title)) + " / " + esc(tl(x.group.title)) + "</span>" + esc(plain(tl(t.label)));
-    mDocs.href = docUrl(t.docs);
+    mDocs.href = docUrl(t);
     vlist.innerHTML = '<h4>' + esc(T("videos")) + " (" + vids.length + ")</h4>" + vids.map(function (v, i) {
       if (v.type === "yt") return '<button class="vitem" data-i="' + i + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg"><span>' + esc(v.title) + (v.start ? " (" + esc(T("from", Math.floor(v.start / 60) + ":" + ("0" + v.start % 60).slice(-2))) + ")" : "") + "</span></button>";
       return '<a class="vitem" target="_blank" rel="noopener" href="' + esc(v.url) + '"><span class="ph">' + esc(v.type === "dc" ? T("demoCenter") : T("external")) + " ↗</span><span>" + esc(v.title) + "</span></a>";
