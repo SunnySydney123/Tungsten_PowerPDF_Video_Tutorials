@@ -38,48 +38,46 @@
   .wrap { max-width: 1480px; margin: 0 auto; padding: 0 32px; }
   .wm { display: block; height: 50px; width: auto; color: #fff; fill: currentColor; }   /* brand minimum height for the full logo */
 
-  /* Nav (always dark blue, white logo) */
-  .nav { background: var(--navy); color: #fff; }
-  .nav .wrap { display: flex; align-items: center; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
-  .nav .links { margin-left: auto; display: flex; gap: 22px; align-items: center; }
-  .nav .links a { color: #fff; text-decoration: none; font-weight: 500; font-size: 14.5px; }
-  .nav .links a:hover { color: var(--sky); }
+  /* Nav: always dark blue, white logo, sticky. Holds the level switch, search and settings. */
+  .nav { position: sticky; top: 0; z-index: 20; background: var(--navy); color: #fff; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .nav .wrap { position: relative; display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; padding-top: 16px; padding-bottom: 16px; }
+  .nav .home { display: block; flex: none; line-height: 0; }
+  .controls { margin-left: auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+  .levels { display: inline-flex; border: 2px solid #fff; }
+  .levels button { border: 0; background: none; padding: 8px 14px; cursor: pointer; color: #fff; font-weight: 500; font-size: 14px; }
+  .levels button + button { border-left: 2px solid #fff; }
+  .levels button:hover { background: rgba(255,255,255,.1); }
+  .levels button[aria-pressed="true"] { background: #fff; color: var(--navy); }
+  .search { position: relative; }
+  .search input { width: clamp(180px, 20vw, 290px); height: 42px; padding: 0 12px 0 38px; border: 1px solid #E4E4E4; border-bottom: 2px solid #8a9bb0; border-radius: 2px; background: #fff; color: var(--navy); font: inherit; font-size: 14.5px; }
+  .search input::placeholder { color: #6b7d94; }
+  .search input:focus { border-bottom-color: var(--blue); outline: none; }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: #4b5f7a; }
+  .gear { width: 42px; height: 42px; border: 2px solid #fff; border-radius: 2px; background: #fff; color: var(--navy); cursor: pointer; display: grid; place-items: center; flex: none; }
+  .gear:hover, .gear[aria-expanded="true"] { background: var(--sky); border-color: var(--sky); }
 
-  /* Hero (dark blue with flow lines) */
-  .hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; border-top: 1px solid rgba(255,255,255,.08); }
-  .hero .wrap { position: relative; z-index: 1; padding-top: 44px; padding-bottom: 40px; }
-  .flow { position: absolute; right: 0; bottom: 0; width: 560px; height: 560px; pointer-events: none; opacity: .5; }
-  .eyebrow { display: inline-block; border: 2px solid var(--green); color: #fff; border-radius: 999px; padding: 3px 14px; font-weight: 700; font-size: 13px; }
-  .hero h1 { font-weight: 300; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.08; margin: 18px 0 8px; letter-spacing: -.5px; }
+  /* Hero (dark blue with flow lines), kept compact so the videos start higher */
+  .hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 22px; padding-bottom: 24px; }
+  .flow { position: absolute; right: 0; top: 0; width: 320px; height: 320px; pointer-events: none; opacity: .5; }
+  .eyebrow { display: inline-block; border: 2px solid var(--green); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 12.5px; }
+  .hero h1 { font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 10px 0 2px; letter-spacing: -.3px; }
   .hero h1 b { font-weight: 700; }
-  .hero h1 sup { font-size: .32em; font-weight: 400; vertical-align: super; }
-  .hero .sub { font-size: clamp(20px, 2.2vw, 28px); font-weight: 400; margin: 0 0 10px; color: var(--sky); }
-  .hero .tagline { max-width: 720px; margin: 0 0 26px; font-size: 17px; color: #dbe6f2; }
-  .ctas { display: flex; gap: 14px; flex-wrap: wrap; }
-  .cta { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; font-weight: 500; font-size: 14.5px; text-decoration: none; border: 2px solid #fff; cursor: pointer; }
+  .hero h1 sup { font-size: .35em; font-weight: 400; vertical-align: super; }
+  .hero .sub { font-size: clamp(17px, 1.6vw, 21px); font-weight: 400; margin: 0 0 4px; color: var(--sky); }
+  .hero .tagline { max-width: 760px; margin: 0 0 16px; font-size: 15px; color: #dbe6f2; }
+  .hero-row { display: flex; align-items: center; gap: 14px 32px; flex-wrap: wrap; }
+  .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .cta { display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px; font-weight: 500; font-size: 14px; text-decoration: none; border: 2px solid #fff; cursor: pointer; }
   .cta.primary { background: #fff; color: var(--navy); }
   .cta.primary:hover { background: var(--sky); border-color: var(--sky); }
   .cta.secondary { background: transparent; color: #fff; }
   .cta.secondary:hover { background: rgba(255,255,255,.1); }
-  .stats { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 34px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255,255,255,.14); }
-  .stats span { font-weight: 500; font-size: 15px; padding-left: 12px; border-left: 3px solid var(--green); }
-
-  /* Toolbar (sticky) */
-  .toolbar { position: sticky; top: 0; z-index: 20; background: var(--panel); border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(0,0,0,.08); }
-  .toolbar .wrap { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; position: relative; }
-  .levels { display: inline-flex; border: 2px solid var(--head); }
-  .levels button { border: 0; background: none; padding: 8px 16px; cursor: pointer; color: var(--head); font-weight: 500; font-size: 14px; }
-  .levels button + button { border-left: 2px solid var(--head); }
-  .levels button[aria-pressed="true"] { background: var(--head); color: var(--panel); }
-  .search { position: relative; margin-left: auto; }
-  .search input { width: 300px; padding: 10px 12px 10px 36px; border: 1px solid var(--border); border-bottom: 2px solid var(--muted); background: var(--input); color: var(--text); font: inherit; font-size: 14.5px; border-radius: 0; }
-  .search input:focus { border-bottom-color: var(--blue); outline: none; }
-  .search svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); }
-  .gear { width: 42px; height: 42px; border: 2px solid var(--head); background: none; color: var(--head); cursor: pointer; display: grid; place-items: center; }
-  .gear:hover, .gear[aria-expanded="true"] { background: var(--head); color: var(--panel); }
+  .stats { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .stats span { font-weight: 500; font-size: 14px; padding-left: 10px; border-left: 3px solid var(--green); }
 
   /* Settings panel */
-  .settings { position: absolute; right: 32px; top: calc(100% + 6px); width: 320px; background: var(--panel); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow); padding: 18px; display: none; z-index: 30; }
+  .settings { position: absolute; right: 32px; top: calc(100% + 1px); width: 320px; background: var(--panel); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow); padding: 18px; display: none; z-index: 30; }
   .settings.open { display: block; }
   .settings h3 { margin: 0 0 14px; font-size: 20px; font-weight: 400; color: var(--head); }
   .setting { margin-bottom: 16px; }
@@ -162,24 +160,24 @@
   .mfoot .hint { color: var(--muted); font-size: 12.5px; }
 
   /* Right-to-left */
-  [dir="rtl"] .search { margin-left: 0; margin-right: auto; }
-  [dir="rtl"] .search svg { left: auto; right: 12px; } [dir="rtl"] .search input { padding: 10px 36px 10px 12px; }
+  [dir="rtl"] .search svg { left: auto; right: 12px; } [dir="rtl"] .search input { padding: 0 38px 0 12px; }
   [dir="rtl"] .tile .ic { right: auto; left: 6px; } [dir="rtl"] .tile .n { left: auto; right: 6px; }
   [dir="rtl"] .settings { right: auto; left: 32px; }
-  [dir="rtl"] .nav .links, [dir="rtl"] footer .links { margin-left: 0; margin-right: auto; }
+  [dir="rtl"] .controls, [dir="rtl"] footer .links { margin-left: 0; margin-right: auto; }
   [dir="rtl"] .stats span { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 3px solid var(--green); }
   [dir="rtl"] .vlist { border-left: 0; border-right: 1px solid var(--border); } [dir="rtl"] .vitem { text-align: right; }
-  [dir="rtl"] .levels button + button { border-left: 0; border-right: 2px solid var(--head); }
+  [dir="rtl"] .levels button + button { border-left: 0; border-right: 2px solid #fff; }
 
   /* Small screens */
   @media (max-width: 860px) { .mbody { flex-direction: column; } .vlist { width: auto; border-left: 0; border-top: 1px solid var(--border); max-height: 220px; } .modal { padding: 8px; } }
   @media (max-width: 720px) {
     .wrap { padding: 0 16px; }
     .grid, .grid.two { grid-template-columns: minmax(0, 1fr); }
-    .nav .links { display: none; }
-    .flow { width: 300px; height: 300px; opacity: .35; }
-    .search { margin-left: 0; flex: 1 1 100%; order: 3; } .search input { width: 100%; }
-    [dir="rtl"] .search { margin-right: 0; }
+    .nav { position: static; }
+    .controls { margin-left: 0; width: 100%; justify-content: flex-start; }
+    [dir="rtl"] .controls { margin-right: 0; }
+    .flow { width: 200px; height: 200px; opacity: .35; }
+    .search { flex: 1 1 100%; order: 3; } .search input { width: 100%; }
     .gear { margin-left: auto; } [dir="rtl"] .gear { margin-left: 0; margin-right: auto; }
     .settings { right: 16px; left: 16px; width: auto; }
     .levels button { padding: 8px 10px; }
@@ -195,23 +193,61 @@
 
 <div class="nav">
   <div class="wrap">
-    <a href="https://www.tungstenautomation.com" target="_blank" rel="noopener" aria-label="Tungsten Automation">
+    <a class="home" href="https://www.tungstenautomation.com" target="_blank" rel="noopener" aria-label="Tungsten Automation">
       <svg class="wm" viewBox="15.79 5.61 428.00 84.00" role="img" aria-label="Tungsten Automation" focusable="false"><use href="#wm"/></svg>
     </a>
-    <nav class="links" aria-label="Resources">
-      <a class="nav-playlist" target="_blank" rel="noopener" data-i18n="playlist">YouTube tutorial playlist</a>
-      <a class="nav-docs" target="_blank" rel="noopener" data-i18n="docs">Power PDF documentation</a>
-    </nav>
+    <div class="controls">
+      <div class="levels" role="group" aria-label="Feature level" id="levelPills"></div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" data-i18n-ph="search" placeholder="Search features or videos" aria-label="Search features or videos">
+      </div>
+      <button class="gear" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+      <div class="settings" id="settings" role="dialog" aria-label="Settings">
+        <h3 data-i18n="settings">Settings</h3>
+        <div class="setting">
+          <label data-i18n="openVideos">Open videos</label>
+          <div class="seg" data-key="open">
+            <button data-v="popup" data-i18n="popup">Popup on this page</button>
+            <button data-v="tab" data-i18n="newTab">New tab</button>
+          </div>
+          <p class="note" data-i18n="dcNote">Demo Center videos always open in a new tab.</p>
+        </div>
+        <div class="setting">
+          <label data-i18n="theme">Theme</label>
+          <div class="seg" data-key="theme">
+            <button data-v="dark" data-i18n="dark">Dark</button>
+            <button data-v="light" data-i18n="light">Light</button>
+            <button data-v="system" data-i18n="system">System</button>
+          </div>
+        </div>
+        <div class="setting">
+          <label data-i18n="showFor">Show features for</label>
+          <div class="seg" data-key="level">
+            <button data-v="basic" data-i18n="basic">Basic</button>
+            <button data-v="advanced" data-i18n="advanced">Advanced</button>
+            <button data-v="implementation" data-i18n="implementation">Implementation</button>
+          </div>
+        </div>
+        <div class="setting">
+          <label for="langSel" data-i18n="language">Language</label>
+          <select id="langSel" class="sel"></select>
+          <p class="note" data-i18n="langNote">Videos are in English. The page text uses the language you choose.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
 <header class="hero">
   <svg class="flow" viewBox="0 0 720 720" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="flowg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00EB86"/><stop offset="1" stop-color="#00A0FB"/></linearGradient></defs>
+    <defs><linearGradient id="flowg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00EB86"/><stop offset="1" stop-color="#00A0FB"/></linearGradient></defs>
     <g fill="none" stroke="url(#flowg)" stroke-width="2">
-      <circle cx="720" cy="720" r="140"/><circle cx="720" cy="720" r="196"/><circle cx="720" cy="720" r="252"/>
-      <circle cx="720" cy="720" r="308"/><circle cx="720" cy="720" r="364"/><circle cx="720" cy="720" r="420"/>
-      <circle cx="720" cy="720" r="476"/><circle cx="720" cy="720" r="532"/><circle cx="720" cy="720" r="588"/>
+      <circle cx="720" cy="0" r="140"/><circle cx="720" cy="0" r="196"/><circle cx="720" cy="0" r="252"/>
+      <circle cx="720" cy="0" r="308"/><circle cx="720" cy="0" r="364"/><circle cx="720" cy="0" r="420"/>
+      <circle cx="720" cy="0" r="476"/>
       
     </g>
   </svg>
@@ -220,58 +256,15 @@
     <h1 id="t-title" dir="ltr">Tungsten <b>Power PDF</b><sup>™</sup></h1>
     <p class="sub" data-i18n="sub">Help &amp; training videos</p>
     <p class="tagline" id="t-tag"></p>
-    <div class="ctas">
-      <a class="cta primary nav-playlist" target="_blank" rel="noopener"><span data-i18n="playlist">YouTube tutorial playlist</span> <span aria-hidden="true">→</span></a>
-      <a class="cta secondary nav-docs" target="_blank" rel="noopener"><span data-i18n="docs">Power PDF documentation</span></a>
+    <div class="hero-row">
+      <div class="ctas">
+        <a class="cta primary nav-playlist" target="_blank" rel="noopener"><span data-i18n="playlist">YouTube tutorial playlist</span> <span aria-hidden="true">→</span></a>
+        <a class="cta secondary nav-docs" target="_blank" rel="noopener"><span data-i18n="docs">Power PDF documentation</span></a>
+      </div>
+      <div class="stats" id="stats"></div>
     </div>
-    <div class="stats" id="stats"></div>
   </div>
 </header>
-
-<div class="toolbar">
-  <div class="wrap">
-    <div class="levels" role="group" aria-label="Feature level" id="levelPills"></div>
-    <div class="search">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" data-i18n-ph="search" placeholder="Search features or videos" aria-label="Search features or videos">
-    </div>
-    <button class="gear" id="gear" aria-label="Settings" aria-expanded="false" title="Settings">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
-    </button>
-    <div class="settings" id="settings" role="dialog" aria-label="Settings">
-      <h3 data-i18n="settings">Settings</h3>
-      <div class="setting">
-        <label data-i18n="openVideos">Open videos</label>
-        <div class="seg" data-key="open">
-          <button data-v="popup" data-i18n="popup">Popup on this page</button>
-          <button data-v="tab" data-i18n="newTab">New tab</button>
-        </div>
-        <p class="note" data-i18n="dcNote">Demo Center videos always open in a new tab.</p>
-      </div>
-      <div class="setting">
-        <label data-i18n="theme">Theme</label>
-        <div class="seg" data-key="theme">
-          <button data-v="dark" data-i18n="dark">Dark</button>
-          <button data-v="light" data-i18n="light">Light</button>
-          <button data-v="system" data-i18n="system">System</button>
-        </div>
-      </div>
-      <div class="setting">
-        <label data-i18n="showFor">Show features for</label>
-        <div class="seg" data-key="level">
-          <button data-v="basic" data-i18n="basic">Basic</button>
-          <button data-v="advanced" data-i18n="advanced">Advanced</button>
-          <button data-v="implementation" data-i18n="implementation">Implementation</button>
-        </div>
-      </div>
-      <div class="setting">
-        <label for="langSel" data-i18n="language">Language</label>
-        <select id="langSel" class="sel"></select>
-        <p class="note" data-i18n="langNote">Videos are in English. The page text uses the language you choose.</p>
-      </div>
-    </div>
-  </div>
-</div>
 
 <main>
   <div class="wrap">
