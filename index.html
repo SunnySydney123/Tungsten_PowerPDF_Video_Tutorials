@@ -58,10 +58,10 @@
 
   /* Hero (dark blue with flow lines), kept compact so the videos start higher */
   .hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; }
-  .hero .wrap { position: relative; z-index: 1; padding-top: 22px; padding-bottom: 24px; }
-  .flow { position: absolute; right: 0; top: 0; width: 320px; height: 320px; pointer-events: none; opacity: .5; }
-  .eyebrow { display: inline-block; border: 2px solid var(--green); color: #fff; border-radius: 999px; padding: 2px 12px; font-weight: 700; font-size: 12.5px; }
-  .hero h1 { font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 10px 0 2px; letter-spacing: -.3px; }
+  .hero .wrap { position: relative; z-index: 1; padding-top: 16px; padding-bottom: 18px; }
+  .flow { position: absolute; right: 0; top: 0; width: 46%; height: 100%; pointer-events: none; opacity: .55; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); mask-image: linear-gradient(90deg, transparent, #000 35%); }
+  [dir="rtl"] .flow { right: auto; left: 0; transform: scaleX(-1); }
+  .hero h1 { font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; margin: 0 0 2px; letter-spacing: -.3px; }
   .hero h1 b { font-weight: 700; }
   .hero h1 sup { font-size: .35em; font-weight: 400; vertical-align: super; }
   .hero .sub { font-size: clamp(17px, 1.6vw, 21px); font-weight: 400; margin: 0 0 4px; color: var(--sky); }
@@ -183,7 +183,7 @@
     .nav { position: static; }
     .controls { margin-left: 0; width: 100%; justify-content: flex-start; }
     [dir="rtl"] .controls { margin-right: 0; }
-    .flow { width: 200px; height: 200px; opacity: .35; }
+    .flow { width: 70%; opacity: .3; }
     .search { flex: 1 1 100%; order: 3; } .search input { width: 100%; }
     .gear { margin-left: auto; } [dir="rtl"] .gear { margin-left: 0; margin-right: auto; }
     .settings { right: 16px; left: 16px; width: auto; }
@@ -249,17 +249,30 @@
 </div>
 
 <header class="hero">
-  <svg class="flow" viewBox="0 0 720 720" aria-hidden="true" focusable="false">
-    <defs><linearGradient id="flowg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00EB86"/><stop offset="1" stop-color="#00A0FB"/></linearGradient></defs>
-    <g fill="none" stroke="url(#flowg)" stroke-width="2">
-      <circle cx="720" cy="0" r="140"/><circle cx="720" cy="0" r="196"/><circle cx="720" cy="0" r="252"/>
-      <circle cx="720" cy="0" r="308"/><circle cx="720" cy="0" r="364"/><circle cx="720" cy="0" r="420"/>
-      <circle cx="720" cy="0" r="476"/>
-      
+  <svg class="flow" viewBox="0 0 600 240" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="flowg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#00EB86"/><stop offset=".55" stop-color="#00A0FB"/><stop offset="1" stop-color="#D030E8"/></linearGradient></defs>
+    <g fill="none" stroke="url(#flowg)" stroke-linecap="round">
+      <path d="M-20 150 C170 220 340 -70 620 30" stroke-width="1.4" opacity="0.45"/>
+      <path d="M-20 149 C170 205 340 -52 620 34" stroke-width="1.9" opacity="0.55"/>
+      <path d="M-20 147 C170 189 340 -35 620 38" stroke-width="2.4" opacity="0.65"/>
+      <path d="M-20 146 C170 174 340 -17 620 42" stroke-width="2.9" opacity="0.74"/>
+      <path d="M-20 144 C170 159 340 1 620 46" stroke-width="3.3" opacity="0.82"/>
+      <path d="M-20 143 C170 144 340 18 620 51" stroke-width="3.6" opacity="0.89"/>
+      <path d="M-20 142 C170 128 340 36 620 55" stroke-width="3.9" opacity="0.94"/>
+      <path d="M-20 140 C170 113 340 54 620 59" stroke-width="4.1" opacity="0.98"/>
+      <path d="M-20 139 C170 98 340 71 620 63" stroke-width="4.2" opacity="1.00"/>
+      <path d="M-20 137 C170 82 340 89 620 67" stroke-width="4.2" opacity="1.00"/>
+      <path d="M-20 136 C170 67 340 106 620 71" stroke-width="4.1" opacity="0.98"/>
+      <path d="M-20 134 C170 52 340 124 620 75" stroke-width="3.9" opacity="0.94"/>
+      <path d="M-20 133 C170 36 340 142 620 79" stroke-width="3.6" opacity="0.89"/>
+      <path d="M-20 132 C170 21 340 159 620 84" stroke-width="3.3" opacity="0.82"/>
+      <path d="M-20 130 C170 6 340 177 620 88" stroke-width="2.9" opacity="0.74"/>
+      <path d="M-20 129 C170 -9 340 195 620 92" stroke-width="2.4" opacity="0.65"/>
+      <path d="M-20 127 C170 -25 340 212 620 96" stroke-width="1.9" opacity="0.55"/>
+      <path d="M-20 126 C170 -40 340 230 620 100" stroke-width="1.4" opacity="0.45"/>
     </g>
   </svg>
   <div class="wrap">
-    <span class="eyebrow">PDF &amp; eSignature</span>
     <h1 id="t-title" dir="ltr">Tungsten <b>Power PDF</b><sup>™</sup></h1>
     <p class="sub" data-i18n="sub">Help &amp; training videos</p>
     <p class="tagline" id="t-tag"></p>
