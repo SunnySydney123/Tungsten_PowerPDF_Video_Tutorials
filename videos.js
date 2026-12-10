@@ -65,7 +65,7 @@ var PPDF = {
   sections: [
     /* ---------------- GETTING STARTED ---------------- */
     {
-      title: "Start Here", color: "#0e7490",
+      title: "Start Here", color: "linear-gradient(90deg, #00EB86, #00A0FB)",
       groups: [
         { title: "Overview", tiles: [
           { label: "Power PDF\nOverview", level: "basic", docs: "gsg", videos: [
@@ -89,7 +89,7 @@ var PPDF = {
 
     /* ---------------- PDF CREATION & CONVERSION ---------------- */
     {
-      title: "PDF Creation & Conversion", color: "#1d5f86",
+      title: "PDF Creation & Conversion", color: "#00EB86",
       groups: [
         { title: "Create", tiles: [
           { label: "From Any App\n(Virtual Printer)", level: "basic", docs: "search", videos: [
@@ -144,7 +144,7 @@ var PPDF = {
 
     /* ---------------- EDITING & REVIEW ---------------- */
     {
-      title: "Editing & Review", color: "#1b6b55",
+      title: "Editing & Review", color: "#00A0FB",
       groups: [
         { title: "Edit", tiles: [
           { label: "Text Editing\n& Formatting", level: "basic", docs: "search", videos: [
@@ -217,7 +217,7 @@ var PPDF = {
 
     /* ---------------- SECURITY & COMPLIANCE ---------------- */
     {
-      title: "Security & Compliance", color: "#8a2a1a",
+      title: "Security & Compliance", color: "#FF6D69",
       groups: [
         { title: "Protect", tiles: [
           { label: "Password\nProtection", level: "basic", docs: "search", videos: [
@@ -261,7 +261,7 @@ var PPDF = {
 
     /* ---------------- COLLABORATION & CLOUD ---------------- */
     {
-      title: "Collaboration & Cloud", color: "#4b3bb8",
+      title: "Collaboration & Cloud", color: "#9DDDF9",
       groups: [
         { title: "Cloud Editor", tiles: [
           { label: "Browser-Based\nEditing", level: "advanced", docs: "cloud", videos: [
@@ -304,7 +304,7 @@ var PPDF = {
 
     /* ---------------- DIGITAL SIGNATURES ---------------- */
     {
-      title: "Digital Signatures", color: "#a3402a", under: "Security & Compliance",
+      title: "Digital Signatures", color: "#D030E8", under: "Security & Compliance",
       groups: [
         { title: "Digital Signature", tiles: [
           { label: "Digital\nSignatures", level: "basic", docs: "search", videos: [
@@ -331,7 +331,7 @@ var PPDF = {
 
     /* ---------------- AI & EXTENSIBILITY ---------------- */
     {
-      title: "AI & Extensibility", color: "#b4560f",
+      title: "AI & Extensibility", color: "#FFC600",
       groups: [
         { title: "AI Copilot", tiles: [
           { label: "AI Document\nSummary", level: "advanced", docs: "search", videos: [
@@ -366,7 +366,7 @@ var PPDF = {
 
     /* ---------------- DEPLOYMENT & LICENSING ---------------- */
     {
-      title: "Deployment & Licensing", color: "#3c4a5c",
+      title: "Deployment & Licensing", color: "linear-gradient(90deg, #00A0FB, #D030E8)",
       groups: [
         { title: "Deployment", tiles: [
           { label: "MSI/GPO\nDeploy", level: "implementation", docs: "network" },

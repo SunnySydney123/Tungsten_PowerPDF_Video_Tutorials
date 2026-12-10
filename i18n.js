@@ -30,7 +30,7 @@ var I18N_LANGS = [
 
 var I18N = {
 en: { ui: {
-  sub: "Help & Training Videos",
+  sub: "Help & training videos",
   tag: "Short videos for every Power PDF feature, from creating your first PDF to rolling it out across the enterprise",
   basic: "Basic", advanced: "Advanced", implementation: "Implementation",
   search: "Search features or videos", settings: "Settings", openVideos: "Open videos",
@@ -42,7 +42,7 @@ en: { ui: {
   watchYt: "Watch on YouTube", documentation: "Documentation", esc: "Esc to close", videos: "Videos", from: "from {x}",
   searchBanner: "Search results across all levels. Clear the search to return to the {x} view.",
   noMatch: "No features match {x}.", close: "Close",
-  s1: "15M+ Users Worldwide", s2: "30+ Years of PDF R&D", s3: "100+ Supported Formats", s4: "50+ Languages", s5: "ISO 32000 Compliant",
+  s1: "15M+ users worldwide", s2: "30+ years of PDF R&D", s3: "100+ supported formats", s4: "50+ languages", s5: "ISO 32000 compliant",
   demoCenter: "Demo Center", external: "External link" } },
 
 fr: { ui: { sub: "Vidéos d'aide et de formation", tag: "Des vidéos courtes pour chaque fonctionnalité de Power PDF, de la création de votre premier PDF au déploiement dans toute l'entreprise", basic: "Essentiel", advanced: "Avancé", implementation: "Mise en œuvre", search: "Rechercher une fonction ou une vidéo", settings: "Paramètres", openVideos: "Ouvrir les vidéos", popup: "Fenêtre sur cette page", newTab: "Nouvel onglet", dcNote: "Les vidéos du Demo Center s'ouvrent toujours dans un nouvel onglet.", theme: "Thème", dark: "Sombre", light: "Clair", system: "Système", showFor: "Afficher les fonctions", language: "Langue", langNote: "Les vidéos sont en anglais. Le texte de la page s'affiche dans la langue choisie.", videoAvail: "Vidéo disponible", docOnly: "Documentation (vidéo à venir)", tip: "Astuce : accédez directement à une vue avec {x}", playlist: "Playlist de tutoriels YouTube", docs: "Documentation Power PDF", watchYt: "Regarder sur YouTube", documentation: "Documentation", esc: "Échap pour fermer", videos: "Vidéos", from: "à partir de {x}", searchBanner: "Résultats de recherche pour tous les niveaux. Effacez la recherche pour revenir à la vue {x}.", noMatch: "Aucune fonction ne correspond à {x}.", close: "Fermer", s1: "15 M+ d'utilisateurs dans le monde", s2: "30+ ans de R&D PDF", s3: "100+ formats pris en charge", s4: "50+ langues", s5: "Conforme ISO 32000", demoCenter: "Demo Center", external: "Lien externe" },

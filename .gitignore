@@ -5,3 +5,6 @@
 Thumbs.db
 .DS_Store
 .vercel
+
+# Brand book (large reference file, keep out of the repo)
+Tungsten_BrandBook_*.pdf
