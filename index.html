@@ -106,14 +106,21 @@
   .group-h { font-size: 13.5px; font-weight: 700; color: var(--muted); margin: 0 0 8px; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
   .section.wide .tiles { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
-  .tile { position: relative; min-height: 64px; border: 1px solid var(--border); background: var(--tile); color: var(--text); cursor: pointer; padding: 20px 10px 10px; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.25; white-space: pre-line; display: flex; align-items: center; justify-content: center; overflow-wrap: break-word; hyphens: manual; transition: border-color .12s ease, box-shadow .12s ease, transform .12s ease, background .12s; }
+  /* Start Here: one compact row, title beside the tiles */
+  .section.wide { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 14px 16px; }
+  .section.wide .section-h { margin: 0; flex: none; }
+  .section.wide .group { margin: 0; flex: 1 1 520px; min-width: 0; }
+  .section.wide .group + .group { margin-top: 8px; }
+  .section.wide .group-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .section.wide .tile { min-height: 52px; }
+  .tile { position: relative; min-height: 64px; border: 1px solid var(--border); background: var(--tile); color: var(--text); cursor: pointer; padding: 10px 27px 10px 7px; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.25; white-space: pre-line; display: flex; align-items: center; justify-content: center; overflow-wrap: break-word; hyphens: manual; transition: border-color .12s ease, box-shadow .12s ease, transform .12s ease, background .12s; }
   .tile::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -1px; height: 3px; background: var(--c); opacity: 0; transition: opacity .12s; }
   .tile:hover, .tile:focus-visible { border-color: var(--blue); background: var(--tile-hover); transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,40,84,.18); outline: none; }
   .tile:hover::after, .tile:focus-visible::after { opacity: 1; }
   .tile.doc { background: transparent; border-style: dashed; color: var(--muted); font-weight: 400; }
-  .tile .ic { position: absolute; top: 5px; right: 6px; width: 15px; height: 15px; color: var(--blue); }
+  .tile .ic { position: absolute; top: 7px; right: 5px; width: 19px; height: 19px; color: var(--blue); }
   .tile.doc .ic { color: var(--muted); }
-  .tile .n { position: absolute; top: 5px; left: 6px; font-size: 10.5px; font-weight: 700; line-height: 1; padding: 2px 6px; border-radius: 999px; border: 1.5px solid var(--blue); color: var(--head); }
+  .tile .n { position: absolute; top: 30px; right: 5px; min-width: 19px; text-align: center; font-size: 10.5px; font-weight: 700; line-height: 1; padding: 2px 6px; border-radius: 999px; border: 1.5px solid var(--blue); color: var(--head); }
   .tile mark { background: var(--mark); color: #002854; }
   .legend { display: flex; gap: 22px; flex-wrap: wrap; color: var(--muted); font-size: 13.5px; margin: 22px 0 0; align-items: center; }
   .legend span { display: inline-flex; align-items: center; gap: 8px; }
@@ -161,7 +168,7 @@
 
   /* Right-to-left */
   [dir="rtl"] .search svg { left: auto; right: 12px; } [dir="rtl"] .search input { padding: 0 38px 0 12px; }
-  [dir="rtl"] .tile .ic { right: auto; left: 6px; } [dir="rtl"] .tile .n { left: auto; right: 6px; }
+  [dir="rtl"] .tile { padding: 10px 7px 10px 27px; } [dir="rtl"] .tile .ic { right: auto; left: 5px; } [dir="rtl"] .tile .n { right: auto; left: 5px; }
   [dir="rtl"] .settings { right: auto; left: 32px; }
   [dir="rtl"] .controls, [dir="rtl"] footer .links { margin-left: 0; margin-right: auto; }
   [dir="rtl"] .stats span { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 3px solid var(--green); }
@@ -194,7 +201,7 @@
 <div class="nav">
   <div class="wrap">
     <a class="home" href="https://www.tungstenautomation.com" target="_blank" rel="noopener" aria-label="Tungsten Automation">
-      <svg class="wm" viewBox="15.79 5.61 428.00 84.00" role="img" aria-label="Tungsten Automation" focusable="false"><use href="#wm"/></svg>
+      <svg class="wm" viewBox="0 0 428 84" role="img" aria-label="Tungsten Automation" focusable="false"><use href="#wm"/></svg>
     </a>
     <div class="controls">
       <div class="levels" role="group" aria-label="Feature level" id="levelPills"></div>
@@ -280,7 +287,7 @@
 
 <footer>
   <div class="wrap">
-    <svg class="wm" viewBox="15.79 5.61 428.00 84.00" role="img" aria-label="Tungsten Automation" focusable="false"><use href="#wm"/></svg>
+    <svg class="wm" viewBox="0 0 428 84" role="img" aria-label="Tungsten Automation" focusable="false"><use href="#wm"/></svg>
     <div class="links">
       <a id="lnk-playlist" target="_blank" rel="noopener" data-i18n="playlist">YouTube tutorial playlist</a>
       <a id="lnk-docs" target="_blank" rel="noopener" data-i18n="docs">Power PDF documentation</a>
@@ -460,7 +467,7 @@
           TILES.push({ t: t, sec: sec, group: g });
           var has = vids.length > 0;
           th.push('<button class="tile' + (has ? "" : " doc") + '" data-i="' + idx + '" title="' + esc(plain(tl(t.label))) + (has ? " (" + T("videos") + ": " + vids.length + ")" : " (" + T("documentation") + ")") + '">' +
-            (vids.length > 1 ? '<span class="n">' + vids.length + "</span>" : "") + (has ? playIcon : docIcon) + hl(tl(t.label), term) + "</button>");
+            (vids.length > 1 ? '<span class="n">' + vids.length + "</span>" : "") + (has ? playIcon : docIcon) + hl(tl(t.label), term).replace(/([^<])\//g, "$1/<wbr>") + "</button>");
         });
         if (th.length) gh.push('<div class="group"><h3 class="group-h">' + esc(tl(g.title)) + '</h3><div class="tiles">' + th.join("") + "</div></div>");
       });
